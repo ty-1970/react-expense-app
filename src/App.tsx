@@ -23,11 +23,20 @@ export default function App() {
     setExpenses((prev) => [{ ...data, id: Date.now() }, ...prev])
   }
 
+function handleDelete(id: number) {
+  setExpenses((prev) => prev.filter((expense) => expense.id !== id))
+}
+
+const total = expenses.reduce((sum, expense) => sum + expense.amount, 0)
+
+
+
   return (
     <main>
       <h1>家計簿</h1>
+      <p>合計：{total.toLocaleString()}円</p>
       <ExpenseForm onAdd={handleAdd} />
-      <ExpenseList expenses={expenses} />
+      <ExpenseList expenses={expenses} onDelete={handleDelete} />
     </main>
   )
 }
