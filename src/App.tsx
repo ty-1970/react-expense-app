@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { ExpenseForm } from "./components/ExpenseForm"
 import { ExpenseList } from "./components/ExpenseList"
+import { CategoryChart } from "./components/CategoryChart"
 import type { Expense } from "./types"
 
 function loadExpenses(): Expense[] {
@@ -23,11 +24,11 @@ export default function App() {
     setExpenses((prev) => [{ ...data, id: Date.now() }, ...prev])
   }
 
-function handleDelete(id: number) {
-  setExpenses((prev) => prev.filter((expense) => expense.id !== id))
-}
+  function handleDelete(id: number) {
+    setExpenses((prev) => prev.filter((expense) => expense.id !== id))
+  }
 
-const total = expenses.reduce((sum, expense) => sum + expense.amount, 0)
+  const total = expenses.reduce((sum, expense) => sum + expense.amount, 0)
 
 
 
@@ -36,6 +37,7 @@ const total = expenses.reduce((sum, expense) => sum + expense.amount, 0)
       <h1>家計簿</h1>
       <p>合計：{total.toLocaleString()}円</p>
       <ExpenseForm onAdd={handleAdd} />
+      <CategoryChart expenses={expenses} />
       <ExpenseList expenses={expenses} onDelete={handleDelete} />
     </main>
   )
