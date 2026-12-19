@@ -1,5 +1,11 @@
 import { useState } from "react"
-import { categories, type Category, type Expense } from "../types"
+import {
+  categories,
+  incomeCategories,
+  type Category,
+  type EntryType,
+  type Expense,
+} from "../types"
 
 type Props = {
   onAdd: (expense: Omit<Expense, "id">) => void
@@ -7,22 +13,37 @@ type Props = {
 
 export function ExpenseForm({ onAdd }: Props) {
   const today = new Date().toISOString().slice(0, 10)
+  const [type, setType] = useState<EntryType>("expense")
   const [date, setDate] = useState(today)
   const [amount, setAmount] = useState("")
   const [category, setCategory] = useState<Category>("食費")
   const [memo, setMemo] = useState("")
 
+  const options = type === "expense" ? categories : incomeCategories
+
+  function handleTypeChange(next: EntryType) {
+    setType(next)
+    setCategory(next === "expense" ? categories[0] : incomeCategories[0])
+  }
+
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault()
     const value = Number(amount)
     if (!date || value <= 0) return
-    onAdd({ date, amount: value, category, memo })
+    onAdd({ type, date, amount: value, category, memo })
     setAmount("")
     setMemo("")
   }
 
   return (
     <form onSubmit={handleSubmit}>
+      <label>
+        種類
+        <select value={type} onChange={(e) => handleTypeChange(e.target.value as EntryType)}>
+          <option value="expense">支出</option>
+          <option value="income">収入</option>
+        </select>
+      </label>
       <label>
         日付
         <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
@@ -34,7 +55,7 @@ export function ExpenseForm({ onAdd }: Props) {
       <label>
         カテゴリ
         <select value={category} onChange={(e) => setCategory(e.target.value as Category)}>
-          {categories.map((c) => (
+          {options.map((c) => (
             <option key={c} value={c}>{c}</option>
           ))}
         </select>

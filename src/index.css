@@ -6,9 +6,9 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-background:
-  radial-gradient(ellipse 80% 50% at 50% -10%, rgba(20, 184, 166, 0.18), transparent),
-  linear-gradient(180deg, #dcebf2 0%, #eef4f7 40%);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(20, 184, 166, 0.18), transparent),
+    linear-gradient(180deg, #dcebf2 0%, #eef4f7 40%);
   color: #1d2b33;
 }
 
@@ -23,7 +23,7 @@ h1 {
   margin: 0 0 16px;
 }
 
-main > p {
+main>p {
   background: linear-gradient(135deg, #0e7c86, #14b8a6);
   color: #fff;
   font-size: 22px;

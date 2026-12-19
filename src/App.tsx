@@ -8,7 +8,9 @@ import type { Expense } from "./types"
 function loadExpenses(): Expense[] {
   try {
     const saved = localStorage.getItem("expenses")
-    return saved ? (JSON.parse(saved) as Expense[]) : []
+    if (!saved) return []
+    const parsed = JSON.parse(saved) as Expense[]
+    return parsed.map((expense) => ({ ...expense, type: expense.type ?? "expense" }))
   } catch {
     return []
   }
@@ -29,7 +31,15 @@ export default function App() {
     setExpenses((prev) => prev.filter((expense) => expense.id !== id))
   }
 
-  const total = expenses.reduce((sum, expense) => sum + expense.amount, 0)
+  const thisMonth = new Date().toISOString().slice(0, 7)
+  const monthly = expenses.filter((expense) => expense.date.startsWith(thisMonth))
+  const incomeTotal = monthly
+    .filter((expense) => expense.type === "income")
+    .reduce((sum, expense) => sum + expense.amount, 0)
+  const expenseTotal = monthly
+    .filter((expense) => expense.type === "expense")
+    .reduce((sum, expense) => sum + expense.amount, 0)
+  const balance = incomeTotal - expenseTotal
 
 
 
@@ -37,7 +47,10 @@ export default function App() {
     <main>
       <img src={mainVisual} alt="" className="main-visual" />
       <h1>家計簿</h1>
-      <p>合計：{total.toLocaleString()}円</p>
+      <p>
+        当月の収支：{balance.toLocaleString()}円
+        （収入 {incomeTotal.toLocaleString()}円 / 支出 {expenseTotal.toLocaleString()}円）
+      </p>
       <ExpenseForm onAdd={handleAdd} />
       <CategoryChart expenses={expenses} />
       <ExpenseList expenses={expenses} onDelete={handleDelete} />
