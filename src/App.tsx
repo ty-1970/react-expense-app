@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { ExpenseForm } from "./components/ExpenseForm"
 import { ExpenseList } from "./components/ExpenseList"
 import { CategoryChart } from "./components/CategoryChart"
+import mainVisual from "./assets/main-visual.webp"
 import type { Expense } from "./types"
 
 function loadExpenses(): Expense[] {
@@ -34,6 +35,7 @@ export default function App() {
 
   return (
     <main>
+      <img src={mainVisual} alt="" className="main-visual" />
       <h1>家計簿</h1>
       <p>合計：{total.toLocaleString()}円</p>
       <ExpenseForm onAdd={handleAdd} />
