@@ -1,4 +1,146 @@
+* {
+  box-sizing: border-box;
+}
 
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: #eef4f7;
+  color: #1d2b33;
+}
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+
+h1 {
+  font-size: 30px;
+  margin: 0 0 16px;
+}
+
+main > p {
+  background: linear-gradient(135deg, #0e7c86, #14b8a6);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 20px 24px;
+  border-radius: 16px;
+  margin: 0 0 20px;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  align-items: end;
+  background: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(29, 43, 51, 0.08);
+  margin-bottom: 20px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #5b6b73;
+}
+
+input,
+select {
+  padding: 10px 12px;
+  border: 1px solid #cfdde3;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #fff;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #14b8a6;
+  outline-offset: 1px;
+}
+
+button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #0e7c86;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0a6570;
+}
+
+section {
+  background: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(29, 43, 51, 0.08);
+  margin-bottom: 20px;
+}
+
+section h2 {
+  font-size: 18px;
+  margin: 0 0 16px;
+}
+
+.bar-track {
+  height: 12px;
+  background: #e3edf1;
+  border-radius: 999px;
+  margin: 6px 0 14px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg, #0e7c86, #14b8a6);
+  border-radius: 999px;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(29, 43, 51, 0.08);
+  overflow: hidden;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #e8eff2;
+}
+
+li:last-child {
+  border-bottom: none;
+}
+
+li button {
+  margin-left: auto;
+  padding: 6px 14px;
+  background: #fff;
+  color: #c2410c;
+  border: 1px solid #f0c9b8;
+  font-weight: 400;
+}
+
+li button:hover {
+  background: #fff4ed;
+}
 
 
 .bar-track {
