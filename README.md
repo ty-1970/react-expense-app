@@ -1,75 +1,38 @@
-# React + TypeScript + Vite
+# 家計簿アプリ
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+収入と支出を記録し、当月の収支とカテゴリ別の支出割合を見られる家計簿アプリです。
+React学習の3作目として、TypeScriptとファイル分割を取り入れました。
 
-Currently, two official plugins are available:
+## 機能
+- 収入・支出の追加と削除
+- 当月の収支表示（収入合計・支出合計・差し引き）
+- カテゴリ別の支出グラフ
+- localStorageへの保存
+- スマートフォンでも見やすいレスポンシブ対応
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 使用技術
+- React
+- TypeScript
+- Vite
 
-## React Compiler
+## 設計
+設計の考え方は [docs/design.md](docs/design.md) にまとめています。
+作業はIssueに計画して登録し、ブランチとPull Requestで進めました。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ローカルでの起動
+```bash
+npm install
+npm run dev
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 工夫した点
+- 支出と収入を同じデータの形で持ち、種類で見分ける設計にした
+- カテゴリを型で決め、打ち間違いを防いだ
+- グラフはライブラリを使わず、filterとreduceで集計して自作した
+- 保存データの形が変わったとき、古いデータを支出として読み込む手当てを入れた
+- フォーム・一覧・グラフをファイルに分け、データは親に集めた
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+## 今後の改善
+- 月ごとの絞り込みと切り替え
+- 編集機能
+- カテゴリの追加・変更
